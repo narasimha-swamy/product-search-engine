@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Product Search</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Inject API base from FastAPI -->
+    <script>
+        let API_BASE = "{{ API_BASE }}";
+        if ((API_BASE.includes("localhost") || API_BASE.includes("127.0.0.1")) && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+            API_BASE = API_BASE.replace("localhost", window.location.hostname).replace("127.0.0.1", window.location.hostname);
+        }
+    </script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Product Search <span>✨</span></h1>
+            <p class="subtitle">AI-powered semantic search. Find products by their true meaning.</p>
+        </header>
+
+        <main>
+            <div class="search-section glass-panel">
+                <form id="search-form">
+                    <div class="search-bar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="query" placeholder="e.g. elegant red floral summer dress..." autocomplete="off" autofocus>
+                        <button type="submit" id="search-btn">Search</button>
+                    </div>
+                    
+                    <div class="mode-toggle">
+                        <label>
+                            <input type="checkbox" id="ai-mode-toggle">
+                            <span class="toggle-label">Use AI Assistant (LangGraph)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="filters-toggle" id="filters-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                        Filters
+                    </div>
+                    
+                    <div class="filters-panel" id="filters-panel">
+                        <div class="filter-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" placeholder="e.g. Shoes">
+                        </div>
+                        <div class="filter-group">
+                            <label for="min-price">Min Price</label>
+                            <input type="number" id="min-price" min="0" placeholder="0">
+                        </div>
+                        <div class="filter-group">
+                            <label for="max-price">Max Price</label>
+                            <input type="number" id="max-price" min="0" placeholder="No limit">
+                        </div>
+                        <div class="filter-group">
+                            <label for="top-k">Results</label>
+                            <select id="top-k">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="loader-container hidden" id="loader">
+                <div class="spinner"></div>
+                <p>Searching for the perfect items...</p>
+            </div>
+
+            <div class="results-meta hidden" id="results-meta">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="results-grid" id="results-grid">
+                <!-- Product cards injected via JS -->
+            </div>
+            
+            <div class="empty-state hidden" id="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                <h3>No products found</h3>
+                <p>Try using different keywords or relaxing your filters.</p>
+            </div>
+            
+            <div class="chat-container hidden" id="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message system">
+                        <strong>AI Assistant:</strong> Hi! I'm your conversational shopping assistant powered by LangGraph. Tell me what you're looking for, your budget, or any preferences!
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Local JS -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

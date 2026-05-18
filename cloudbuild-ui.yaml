@@ -1,0 +1,14 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'build',
+        '-t',
+        'asia-south1-docker.pkg.dev/product-search-engine-496716/product-search/search-ui',
+        '-f',
+        'Dockerfile.ui',
+        '.'
+      ]
+
+images:
+  - 'asia-south1-docker.pkg.dev/product-search-engine-496716/product-search/search-ui'

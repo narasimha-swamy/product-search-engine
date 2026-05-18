@@ -1,0 +1,41 @@
+# Byte-compiled / compiled
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Data (large, pre-built outside Docker)
+data/raw/
+data/processed/
+
+# Development artifacts
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks & local scripts
+*.ipynb
+*.sh
+/tmp/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Streamlit UI (separate service)
+# ui/   

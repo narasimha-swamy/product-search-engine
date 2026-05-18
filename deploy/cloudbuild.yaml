@@ -1,0 +1,47 @@
+steps:
+  # ── 1. Build Docker image ──────────────────────────────────────────────
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - build
+      - "-t"
+      - "gcr.io/$PROJECT_ID/product-search:$COMMIT_SHA"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/product-search:latest"
+      - "."
+
+  # ── 2. Push to Google Artifact Registry ───────────────────────────────
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - push
+      - "gcr.io/$PROJECT_ID/product-search:$COMMIT_SHA"
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - push
+      - "gcr.io/$PROJECT_ID/product-search:latest"
+
+  # ── 3. Deploy to Cloud Run ─────────────────────────────────────────────
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - product-search
+      - "--image=gcr.io/$PROJECT_ID/product-search:$COMMIT_SHA"
+      - "--platform=managed"
+      - "--region=us-central1"
+      - "--allow-unauthenticated"
+      - "--memory=2Gi"
+      - "--cpu=2"
+      - "--min-instances=1"
+      - "--max-instances=10"
+      - "--concurrency=80"
+      - "--timeout=120"
+      - "--set-env-vars=MODEL_NAME=all-MiniLM-L6-v2"
+
+images:
+  - "gcr.io/$PROJECT_ID/product-search:$COMMIT_SHA"
+  - "gcr.io/$PROJECT_ID/product-search:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
